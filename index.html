@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>beYOUtiful Women's Month Photobooth</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <div class="app-container">
+        <header>
+            <h1>beYOUtiful Photobooth ✨</h1>
+            <p class="subtitle">Celebrate You this Women's Month!</p>
+        </header>
+        
+        <div class="layout">
+            <div class="camera-section">
+                <div class="video-wrapper">
+                    <div id="pose-prompt">Get Ready!</div>
+                    <video id="video" autoplay playsinline></video>
+                    <div id="flash"></div>
+                    <div id="countdown-display"></div>
+                </div>
+                <div class="operator-panel">
+                    <button id="start-btn">📸 Start (Space)</button>
+                    <button id="download-btn" style="display: none;">💾 Save (S)</button>
+                    <button id="fullscreen-btn">⛶ Fullscreen (F)</button>
+                </div>
+            </div>
+
+            <div class="preview-section">
+                <canvas id="result-canvas" width="1080" height="1920"></canvas>
+            </div>
+        </div>
+
+        <img id="frame" src="frame.png" style="display: none;" alt="Frame">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

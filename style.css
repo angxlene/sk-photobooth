@@ -1,0 +1,201 @@
+:root {
+    --primary-purple: #b08add; 
+    --dark-purple: #8e62c4;
+    --primary-pink: #f29ebd;  
+    --dark-pink: #d9789c;
+    --text-dark: #4a4a4a;
+    --bg-light: #fdf5fc;
+}
+
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #fdf5fc 0%, #f3e6f9 100%);
+    height: 100vh; /* Lock to viewport height */
+    width: 100vw;
+    overflow: hidden; /* Prevent scrolling entirely */
+    display: flex;
+    flex-direction: column;
+    color: var(--text-dark);
+}
+
+.app-container {
+    /* Removed the white box background, borders, and shadows to make it seamless */
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    padding: 15px 30px 25px; 
+    box-sizing: border-box;
+}
+
+header {
+    text-align: center;
+    margin-bottom: 15px;
+    flex-shrink: 0; /* Prevents the header from squishing */
+}
+
+h1 {
+    color: var(--dark-purple);
+    margin: 0;
+    font-size: 1.6rem; /* Made smaller */
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    color: var(--dark-pink);
+    margin: 2px 0 0 0;
+    font-size: 0.9rem; /* Made smaller */
+    font-weight: 600;
+}
+
+.layout {
+    display: flex;
+    flex-direction: row; /* Ensure side by side */
+    gap: 40px; /* Spacing between video and canvas */
+    justify-content: center;
+    align-items: center; 
+    flex-wrap: nowrap; 
+    flex: 1; /* Takes up all remaining screen height */
+    min-height: 0; /* Important flex fix for children sizing */
+    width: 100%;
+    max-width: 1400px; /* Let it stretch much wider on laptop screens */
+    margin: 0 auto;
+}
+
+/* --- Camera Section --- */
+.camera-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    flex: 1.2; /* Take up more horizontal space */
+    max-width: 65%; /* Make the camera bigger */
+}
+
+.video-wrapper {
+    position: relative;
+    width: 100%; 
+    aspect-ratio: 16/9; /* Forces widescreen shape */
+    background: #000;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    border: 5px solid var(--primary-pink); 
+}
+
+#video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1); /* Mirror effect */
+}
+
+#countdown-display {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 5rem;
+    color: white;
+    font-weight: 700;
+    text-shadow: 0px 4px 15px rgba(0,0,0,0.6);
+    z-index: 2;
+}
+
+#pose-prompt {
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: white;
+    font-size: 1.2rem;
+    font-weight: 700;
+    text-shadow: 0px 2px 10px rgba(0,0,0,0.8);
+    z-index: 5;
+    width: 90%;
+    text-align: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+#flash {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.flash-active {
+    opacity: 1 !important;
+    transition: none !important;
+}
+.flash-fade {
+    opacity: 0 !important;
+    transition: opacity 0.5s ease-out !important;
+}
+
+/* --- Preview Section --- */
+.preview-section {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 0.8; /* Scales gracefully with the camera section */
+    height: 100%;
+}
+
+#result-canvas {
+    height: 100%;
+    max-height: 80vh; /* Fills screen vertically without scrolling */
+    width: auto;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    background-color: #ffffff;
+    display: block;
+}
+
+/* --- Operator Panel & Buttons --- */
+.operator-panel {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 10px;
+    opacity: 0.4; /* Makes it subtle so participants focus on the camera */
+    transition: opacity 0.3s ease;
+}
+
+.operator-panel:hover {
+    opacity: 1; /* Brightens when you move your mouse over it */
+}
+
+button {
+    background-color: var(--primary-purple);
+    color: white;
+    border: none;
+    padding: 6px 16px; /* Significantly smaller padding */
+    font-size: 0.8rem; /* Smaller font */
+    border-radius: 50px; 
+    cursor: pointer;
+    font-weight: 600;
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(176, 138, 221, 0.4);
+    min-width: 120px;
+}
+
+button:hover { 
+    background-color: var(--dark-purple); 
+    transform: translateY(-1px);
+}
+
+button:active { transform: translateY(1px); }
+
+#download-btn { background-color: var(--primary-pink); box-shadow: 0 2px 8px rgba(242, 158, 189, 0.4); }
+#download-btn:hover { background-color: var(--dark-pink); }
+#fullscreen-btn { background-color: var(--text-dark); box-shadow: 0 2px 8px rgba(74, 74, 74, 0.4); }
+#fullscreen-btn:hover { background-color: #333; }
