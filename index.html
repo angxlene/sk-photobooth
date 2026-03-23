@@ -11,13 +11,14 @@
 <body>
 
     <div class="app-container">
-        <header>
-            <h1>beYOUtiful Photobooth ✨</h1>
-            <p class="subtitle">Celebrate You this Women's Month!</p>
-        </header>
-        
         <div class="layout">
+            
             <div class="camera-section">
+                <header>
+                    <h1>beYOUtiful Photobooth ✨</h1>
+                    <p class="subtitle">Celebrate You this Women's Month!</p>
+                </header>
+
                 <div class="video-wrapper">
                     <div id="pose-prompt">Get Ready!</div>
                     <video id="video" autoplay playsinline></video>
@@ -52,6 +53,7 @@
             <div class="preview-section">
                 <canvas id="result-canvas" width="1080" height="1920"></canvas>
             </div>
+
         </div>
 
         <img id="frame" src="frame.png" style="display: none;" alt="Frame">
