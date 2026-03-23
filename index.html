@@ -21,10 +21,28 @@
                 <div class="video-wrapper">
                     <div id="pose-prompt">Get Ready!</div>
                     <video id="video" autoplay playsinline></video>
+                    
+                    <img id="snap-temp" src="" style="display: none;" alt="">
+                    
                     <div id="flash"></div>
                     <div id="countdown-display"></div>
+
+                    <div id="printing-overlay" style="display: none;">
+                        <div class="printing-content">
+                            <div id="printing-icon">🖨️</div>
+                            <p id="printing-text">Printing your beYOUtiful moments...</p>
+                            <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+                        </div>
+                    </div>
                 </div>
+                
                 <div class="operator-panel">
+                    <div class="filter-controls">
+                        <button class="filter-btn active" data-filter="none">Normal</button>
+                        <button class="filter-btn" data-filter="sepia(0.5) contrast(1.1) brightness(1.1) saturate(1.3)">Vintage</button>
+                        <button class="filter-btn" data-filter="grayscale(1) contrast(1.2)">B&W</button>
+                    </div>
+
                     <button id="start-btn">📸 Start (Space)</button>
                     <button id="download-btn" style="display: none;">💾 Save (S)</button>
                     <button id="fullscreen-btn">⛶ Fullscreen (F)</button>

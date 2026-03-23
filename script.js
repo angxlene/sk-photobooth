@@ -7,12 +7,17 @@ const downloadBtn = document.getElementById('download-btn');
 const countdownDisplay = document.getElementById('countdown-display');
 const posePrompt = document.getElementById('pose-prompt');
 const flash = document.getElementById('flash');
+const snapTemp = document.getElementById('snap-temp');
+
+// Printing Elements
+const printingOverlay = document.getElementById('printing-overlay');
+const printingText = document.getElementById('printing-text');
+const progressFill = document.getElementById('progress-fill');
 
 // Centered layout for a 1080x1920 canvas
 const photoWidth = 900;  
 const photoHeight = 453; 
 const photoX = 90;       
-
 const positions = [300, 783, 1266];
 
 // Fun, empowering prompts for each pose
@@ -21,6 +26,19 @@ const poseMessages = [
     "Pose 2: Fierce & Confident! 👑",
     "Pose 3: beYOUtiful! 💖"
 ];
+
+// Filters Setup
+let currentFilter = 'none';
+const filterBtns = document.querySelectorAll('.filter-btn');
+
+filterBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        e.target.classList.add('active');
+        currentFilter = e.target.dataset.filter;
+        video.style.filter = currentFilter;
+    });
+});
 
 async function startCamera() {
     try {
@@ -36,9 +54,16 @@ function sleep(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
 }
 
+// Arcade Pulsing Countdown
 async function runCountdown() {
     for (let i = 3; i > 0; i--) {
         countdownDisplay.innerText = i;
+        
+        // Remove and re-add class to trigger CSS animation reflow
+        countdownDisplay.classList.remove('pulse-anim');
+        void countdownDisplay.offsetWidth; 
+        countdownDisplay.classList.add('pulse-anim');
+        
         await sleep(1000);
     }
     countdownDisplay.innerText = "";
@@ -50,37 +75,57 @@ startBtn.addEventListener('click', async () => {
     downloadBtn.style.display = 'none';
     posePrompt.style.opacity = 1;
 
+    // Clear and draw background
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(frameImage, 0, 0, canvas.width, canvas.height);
 
     for (let i = 0; i < 3; i++) {
-        // Update the prompt text for the current pose
         posePrompt.innerText = poseMessages[i];
         
         await runCountdown();
         
         const yPos = positions[i];
         
+        // 1. Draw to Main Canvas (Applying Filter)
         ctx.save();
         ctx.translate(photoX + photoWidth, yPos);
         ctx.scale(-1, 1); 
+        if (currentFilter !== 'none') ctx.filter = currentFilter;
         ctx.drawImage(video, 0, 0, photoWidth, photoHeight);
         ctx.restore();
-
+        
+        // Redraw frame over the photo edges
         ctx.drawImage(frameImage, 0, 0, canvas.width, canvas.height);
 
-        // Trigger realistic camera flash
+        // 2. Setup Snap & Slide Temp Image
+        const tempCanvas = document.createElement('canvas');
+        tempCanvas.width = photoWidth; 
+        tempCanvas.height = photoHeight;
+        const tCtx = tempCanvas.getContext('2d');
+        tCtx.translate(photoWidth, 0); 
+        tCtx.scale(-1, 1);
+        if (currentFilter !== 'none') tCtx.filter = currentFilter;
+        tCtx.drawImage(video, 0, 0, photoWidth, photoHeight);
+        
+        snapTemp.src = tempCanvas.toDataURL();
+        snapTemp.style.display = 'block';
+        
+        // Trigger Flash
         flash.classList.remove('flash-fade');
         flash.classList.add('flash-active');
-        
-        // Let the flash show, then quickly fade it out
         setTimeout(() => {
             flash.classList.remove('flash-active');
             flash.classList.add('flash-fade');
         }, 50);
 
-        await sleep(600); 
+        // Trigger Snap Animation Reflow
+        snapTemp.classList.remove('snap-anim');
+        void snapTemp.offsetWidth;
+        snapTemp.classList.add('snap-anim');
+
+        await sleep(800); 
+        snapTemp.style.display = 'none'; // hide temp image until next loop
     }
 
     posePrompt.innerText = "All done! Looking great! 📸";
@@ -88,7 +133,6 @@ startBtn.addEventListener('click', async () => {
     startBtn.disabled = false;
     downloadBtn.style.display = 'block';
     
-    // Trigger celebratory confetti when the photos are ready!
     confetti({
         particleCount: 100,
         spread: 70,
@@ -99,12 +143,42 @@ startBtn.addEventListener('click', async () => {
     setTimeout(() => { posePrompt.style.opacity = 0; }, 3000);
 });
 
-downloadBtn.addEventListener('click', () => {
+// Printing Simulation & Save
+downloadBtn.addEventListener('click', async () => {
+    // 1. Disable controls
+    startBtn.disabled = true;
+    downloadBtn.disabled = true;
+    
+    // 2. Show printing UI
+    printingOverlay.style.display = 'flex';
+    printingText.innerText = "Printing your beYOUtiful moments...";
+    progressFill.style.transition = 'none';
+    progressFill.style.width = '0%';
+    
+    // Small delay to allow CSS reset, then start loading bar
+    setTimeout(() => {
+        progressFill.style.transition = 'width 2s linear';
+        progressFill.style.width = '100%';
+    }, 50);
+
+    // 3. Wait for the fake "print" time
+    await sleep(2000);
+
+    // 4. Actually download the file
     const imageURL = canvas.toDataURL('image/png');
     const link = document.createElement('a');
     link.download = `beYOUtiful-Photostrip-${Date.now()}.png`;
     link.href = imageURL;
     link.click();
+
+    // 5. Show Success message
+    printingText.innerText = "Saved successfully! 🎉";
+    
+    // 6. Clean up and restore UI
+    await sleep(1500);
+    printingOverlay.style.display = 'none';
+    startBtn.disabled = false;
+    downloadBtn.disabled = false;
 });
 
 function drawInitialFrame() {
@@ -125,26 +199,21 @@ startCamera();
 
 const fullscreenBtn = document.getElementById('fullscreen-btn');
 
-// 1. Keyboard Shortcuts
 document.addEventListener('keydown', (event) => {
-    // Prevent default scrolling when hitting space
     if (event.code === 'Space') {
         event.preventDefault(); 
         if (!startBtn.disabled) startBtn.click();
     }
     
-    // Press 'S' to save
-    if (event.code === 'KeyS' || event.code === 'KeyS') {
-        if (downloadBtn.style.display !== 'none') downloadBtn.click();
+    if (event.code === 'KeyS') {
+        if (downloadBtn.style.display !== 'none' && !downloadBtn.disabled) downloadBtn.click();
     }
 
-    // Press 'F' to toggle fullscreen
-    if (event.code === 'KeyF' || event.code === 'KeyF') {
+    if (event.code === 'KeyF') {
         fullscreenBtn.click();
     }
 });
 
-// 2. Fullscreen Toggle Logic
 fullscreenBtn.addEventListener('click', () => {
     if (!document.fullscreenElement) {
         document.documentElement.requestFullscreen().catch((err) => {
@@ -155,7 +224,6 @@ fullscreenBtn.addEventListener('click', () => {
     }
 });
 
-// Optional: Double-click the background to go fullscreen quickly
 document.body.addEventListener('dblclick', () => {
     fullscreenBtn.click();
 });
