@@ -14,6 +14,11 @@ const printingOverlay = document.getElementById('printing-overlay');
 const printingText = document.getElementById('printing-text');
 const progressFill = document.getElementById('progress-fill');
 
+// Modal Elements
+const modal = document.getElementById("preview-modal");
+const modalImg = document.getElementById("modal-image");
+const closeModal = document.querySelector(".close-modal");
+
 // Centered layout for a 1080x1920 canvas
 const photoWidth = 900;  
 const photoHeight = 453; 
@@ -133,12 +138,15 @@ startBtn.addEventListener('click', async () => {
     startBtn.disabled = false;
     downloadBtn.style.display = 'block';
     
-    confetti({
-        particleCount: 100,
-        spread: 70,
-        origin: { y: 0.6 },
-        colors: ['#b08add', '#f29ebd', '#ffffff']
-    });
+    // Using the local confetti function
+    if (typeof confetti === "function") {
+        confetti({
+            particleCount: 100,
+            spread: 70,
+            origin: { y: 0.6 },
+            colors: ['#b08add', '#f29ebd', '#ffffff']
+        });
+    }
 
     setTimeout(() => { posePrompt.style.opacity = 0; }, 3000);
 });
@@ -226,4 +234,34 @@ fullscreenBtn.addEventListener('click', () => {
 
 document.body.addEventListener('dblclick', () => {
     fullscreenBtn.click();
+});
+
+// --- Modal Preview Logic ---
+
+// Open modal when clicking the canvas
+canvas.addEventListener("click", () => {
+    // Only allow clicking if the photo sequence is done (Save button is visible)
+    if (downloadBtn.style.display !== 'none') {
+        modal.style.display = "flex";
+        modalImg.src = canvas.toDataURL('image/png');
+    }
+});
+
+// Close modal when clicking the 'X'
+closeModal.addEventListener("click", () => {
+    modal.style.display = "none";
+});
+
+// Close modal when clicking anywhere outside the image
+modal.addEventListener("click", (e) => {
+    if (e.target === modal) {
+        modal.style.display = "none";
+    }
+});
+
+// Close modal with Escape key
+document.addEventListener('keydown', (event) => {
+    if (event.code === 'Escape' && modal.style.display === "flex") {
+        modal.style.display = "none";
+    }
 });

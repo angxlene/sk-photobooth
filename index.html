@@ -4,9 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>beYOUtiful Women's Month Photobooth</title>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="confetti.js"></script>
 </head>
 <body>
 
@@ -51,12 +50,17 @@
             </div>
 
             <div class="preview-section">
-                <canvas id="result-canvas" width="1080" height="1920"></canvas>
+                <canvas id="result-canvas" width="1080" height="1920" title="Click to view full size"></canvas>
             </div>
 
         </div>
 
         <img id="frame" src="frame.png" style="display: none;" alt="Frame">
+    </div>
+
+    <div id="preview-modal" class="modal">
+        <span class="close-modal">&times;</span>
+        <img class="modal-content" id="modal-image">
     </div>
 
     <script src="script.js"></script>
