@@ -9,7 +9,6 @@
 
 body {
     margin: 0;
-    /* Uses Segoe UI on Windows, San Francisco on Apple, Roboto on Android - all offline! */
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
     background: linear-gradient(135deg, #fdf5fc 0%, #f3e6f9 100%);
     height: 100vh;
@@ -27,6 +26,32 @@ body {
     width: 100vw;
     padding: 15px 30px 25px; 
     box-sizing: border-box;
+    position: relative;
+}
+
+/* --- Admin Setup Corner --- */
+.admin-setup {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    z-index: 50;
+}
+
+#set-folder-btn {
+    background-color: transparent;
+    color: var(--text-dark);
+    box-shadow: none;
+    border: 1px solid rgba(0,0,0,0.1);
+    font-size: 0.75rem;
+    padding: 5px 10px;
+}
+
+#set-folder-btn:hover { background-color: rgba(0,0,0,0.05); transform: none; }
+
+#set-folder-btn.success-state {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border-color: #a5d6a7;
 }
 
 header {
@@ -160,16 +185,51 @@ h1 {
 
 .snap-anim { animation: snapSlide 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
 
+/* --- Printing Overlay & Progress Bar --- */
 #printing-overlay {
     position: absolute; top: 0; left: 0; right: 0; bottom: 0;
     background: rgba(253, 245, 252, 0.95);
     z-index: 20; display: flex; align-items: center; justify-content: center;
-    flex-direction: column; text-align: center; border-radius: 12px;
+    border-radius: 12px;
 }
-#printing-icon { font-size: 3rem; margin-bottom: 10px; animation: bounce 1s infinite alternate; }
-#printing-text { font-size: 1.2rem; font-weight: 700; color: var(--dark-purple); margin: 0; }
-.progress-bar { width: 60%; height: 12px; background: #e0d4eb; border-radius: 6px; overflow: hidden; margin-top: 15px; }
-.progress-fill { width: 0%; height: 100%; background: var(--dark-pink); transition: width 2s linear; }
+
+.printing-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 100%;
+}
+
+#printing-icon { 
+    font-size: 3rem; 
+    margin-bottom: 15px; 
+    animation: bounce 1s infinite alternate; 
+}
+
+#printing-text { 
+    font-size: 1.3rem; 
+    font-weight: 700; 
+    color: var(--dark-purple); 
+    margin: 0; 
+}
+
+.progress-bar { 
+    width: 80%; 
+    max-width: 300px; /* Constrains the width so it looks balanced with text */
+    height: 12px; 
+    background: #e0d4eb; 
+    border-radius: 6px; 
+    overflow: hidden; 
+    margin-top: 15px; 
+}
+
+.progress-fill { 
+    width: 0%; 
+    height: 100%; 
+    background: var(--dark-pink); 
+    transition: width 2s linear; 
+}
 
 @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-10px); } }
 
@@ -192,7 +252,7 @@ h1 {
     background-color: #ffffff;
     display: block;
     object-fit: contain;
-    cursor: zoom-in; /* Shows a magnifying glass on hover */
+    cursor: zoom-in;
     transition: transform 0.2s ease;
 }
 
@@ -231,6 +291,9 @@ h1 {
     padding: 5px 12px; 
     font-size: 0.8rem;
     font-family: inherit;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
 }
 
 .filter-btn.active {

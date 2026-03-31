@@ -4,6 +4,7 @@ const ctx = canvas.getContext('2d');
 const frameImage = document.getElementById('frame');
 const startBtn = document.getElementById('start-btn');
 const downloadBtn = document.getElementById('download-btn');
+const setFolderBtn = document.getElementById('set-folder-btn');
 const countdownDisplay = document.getElementById('countdown-display');
 const posePrompt = document.getElementById('pose-prompt');
 const flash = document.getElementById('flash');
@@ -32,6 +33,16 @@ const poseMessages = [
     "Pose 3: beYOUtiful! 💖"
 ];
 
+// File System Handle for Auto-Saving & Counter
+let saveDirectoryHandle = null;
+let photoCounter = 1; // Starts at 001
+
+// Helper to generate the clean filename
+function getFilename() {
+    const formattedNumber = String(photoCounter).padStart(3, '0'); // Turns 1 into "001"
+    return `beYOUtiful-Photostrip-${formattedNumber}.png`;
+}
+
 // Filters Setup
 let currentFilter = 'none';
 const filterBtns = document.querySelectorAll('.filter-btn');
@@ -59,12 +70,22 @@ function sleep(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
 }
 
+// Set Auto-Save Folder Logic
+setFolderBtn.addEventListener('click', async () => {
+    try {
+        saveDirectoryHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
+        setFolderBtn.innerText = "📁 Folder Set!";
+        setFolderBtn.classList.add('success-state');
+    } catch (err) {
+        console.error("User cancelled or failed to set directory.", err);
+    }
+});
+
 // Arcade Pulsing Countdown
 async function runCountdown() {
     for (let i = 3; i > 0; i--) {
         countdownDisplay.innerText = i;
         
-        // Remove and re-add class to trigger CSS animation reflow
         countdownDisplay.classList.remove('pulse-anim');
         void countdownDisplay.offsetWidth; 
         countdownDisplay.classList.add('pulse-anim');
@@ -130,13 +151,10 @@ startBtn.addEventListener('click', async () => {
         snapTemp.classList.add('snap-anim');
 
         await sleep(800); 
-        snapTemp.style.display = 'none'; // hide temp image until next loop
+        snapTemp.style.display = 'none'; 
     }
 
     posePrompt.innerText = "All done! Looking great! 📸";
-    startBtn.innerText = "Retake Photos";
-    startBtn.disabled = false;
-    downloadBtn.style.display = 'block';
     
     // Using the local confetti function
     if (typeof confetti === "function") {
@@ -149,44 +167,78 @@ startBtn.addEventListener('click', async () => {
     }
 
     setTimeout(() => { posePrompt.style.opacity = 0; }, 3000);
+
+    // Trigger auto-save immediately
+    await autoSaveRoutine();
+
+    startBtn.innerText = "Retake Photos";
+    startBtn.disabled = false;
+    
+    // ONLY show manual save if auto-save is NOT set up
+    if (!saveDirectoryHandle) {
+        downloadBtn.style.display = 'block'; 
+    }
 });
 
-// Printing Simulation & Save
-downloadBtn.addEventListener('click', async () => {
-    // 1. Disable controls
+// Auto-Save / Printing Simulation Routine
+async function autoSaveRoutine() {
     startBtn.disabled = true;
-    downloadBtn.disabled = true;
     
-    // 2. Show printing UI
     printingOverlay.style.display = 'flex';
-    printingText.innerText = "Printing your beYOUtiful moments...";
+    printingText.innerText = "Processing your beYOUtiful moments...";
     progressFill.style.transition = 'none';
     progressFill.style.width = '0%';
     
-    // Small delay to allow CSS reset, then start loading bar
     setTimeout(() => {
         progressFill.style.transition = 'width 2s linear';
         progressFill.style.width = '100%';
     }, 50);
 
-    // 3. Wait for the fake "print" time
     await sleep(2000);
 
-    // 4. Actually download the file
+    const filename = getFilename();
+
+    if (saveDirectoryHandle) {
+        // AUTOSAVE: Save silently to the chosen folder
+        try {
+            const fileHandle = await saveDirectoryHandle.getFileHandle(filename, { create: true });
+            const writable = await fileHandle.createWritable();
+            const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+            await writable.write(blob);
+            await writable.close();
+            
+            // CLEAN SUCCESS MESSAGE (No filename shown)
+            printingText.innerText = `Saved successfully! 🎉`;
+            photoCounter++; 
+        } catch (e) {
+            console.error("Autosave failed, falling back to standard download.", e);
+            triggerStandardDownload(filename);
+            printingText.innerText = "Saved successfully! 🎉";
+            photoCounter++;
+        }
+    } else {
+        // FALLBACK: Just simulated print time, waiting for operator to click Manual Save
+        printingText.innerText = "Ready to save! 📸";
+    }
+
+    await sleep(2000);
+    printingOverlay.style.display = 'none';
+}
+
+// Standard Browser Download (Fallback/Manual method)
+function triggerStandardDownload(filename) {
     const imageURL = canvas.toDataURL('image/png');
     const link = document.createElement('a');
-    link.download = `beYOUtiful-Photostrip-${Date.now()}.png`;
+    link.download = filename;
     link.href = imageURL;
     link.click();
+}
 
-    // 5. Show Success message
-    printingText.innerText = "Saved successfully! 🎉";
-    
-    // 6. Clean up and restore UI
-    await sleep(1500);
-    printingOverlay.style.display = 'none';
-    startBtn.disabled = false;
-    downloadBtn.disabled = false;
+// Manual Save Button Listener 
+downloadBtn.addEventListener('click', () => {
+    triggerStandardDownload(getFilename());
+    photoCounter++; // Increment after manual save too
+    downloadBtn.style.display = 'none'; // Hide button after clicking to prevent duplicates
 });
 
 function drawInitialFrame() {
@@ -238,28 +290,24 @@ document.body.addEventListener('dblclick', () => {
 
 // --- Modal Preview Logic ---
 
-// Open modal when clicking the canvas
 canvas.addEventListener("click", () => {
-    // Only allow clicking if the photo sequence is done (Save button is visible)
-    if (downloadBtn.style.display !== 'none') {
+    // Only allow clicking if photo session is completely done
+    if (!startBtn.disabled && startBtn.innerText === "Retake Photos") {
         modal.style.display = "flex";
         modalImg.src = canvas.toDataURL('image/png');
     }
 });
 
-// Close modal when clicking the 'X'
 closeModal.addEventListener("click", () => {
     modal.style.display = "none";
 });
 
-// Close modal when clicking anywhere outside the image
 modal.addEventListener("click", (e) => {
     if (e.target === modal) {
         modal.style.display = "none";
     }
 });
 
-// Close modal with Escape key
 document.addEventListener('keydown', (event) => {
     if (event.code === 'Escape' && modal.style.display === "flex") {
         modal.style.display = "none";
