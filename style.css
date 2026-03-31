@@ -1,22 +1,27 @@
 :root {
-    --primary-purple: #b08add; 
-    --dark-purple: #8e62c4;
-    --primary-pink: #f29ebd;  
-    --dark-pink: #d9789c;
-    --text-dark: #4a4a4a;
-    --bg-light: #fdf5fc;
+    /* Soft Spring Palette */
+    --primary-green: #a8e6cf; 
+    --dark-green: #88c9b0;
+    --primary-yellow: #ffdfba;  
+    --primary-pink: #ffb3ba;
+    --dark-pink: #e0949c;
+    --primary-blue: #bae1ff;
+    --text-dark: #5c4d5c;
+    --bg-light: #f4fcf9;
 }
 
 body {
     margin: 0;
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background: linear-gradient(135deg, #fdf5fc 0%, #f3e6f9 100%);
+    font-family: 'Varela Round', 'Segoe UI', system-ui, sans-serif;
+    background: linear-gradient(135deg, #f4fcf9 0%, #e8f5ec 100%);
     height: 100vh;
     width: 100vw;
     overflow: hidden;
     display: flex;
     flex-direction: column;
     color: var(--text-dark);
+    /* Custom Carrot Cursor! */
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" style="font-size:24px"><text y="24">🥕</text></svg>'), auto;
 }
 
 .app-container {
@@ -42,8 +47,9 @@ body {
     color: var(--text-dark);
     box-shadow: none;
     border: 1px solid rgba(0,0,0,0.1);
-    font-size: 0.75rem;
-    padding: 5px 10px;
+    font-size: 0.8rem;
+    padding: 6px 12px;
+    border-radius: 20px;
 }
 
 #set-folder-btn:hover { background-color: rgba(0,0,0,0.05); transform: none; }
@@ -61,9 +67,9 @@ header {
 }
 
 h1 {
-    color: var(--dark-purple);
+    color: var(--dark-green);
     margin: 0;
-    font-size: 1.8rem;
+    font-size: 2rem;
     letter-spacing: -0.5px;
 }
 
@@ -94,7 +100,7 @@ h1 {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 10px; 
+    gap: 15px; 
     flex: 1.6;
     max-width: 68%;
     height: 100%;
@@ -108,7 +114,7 @@ h1 {
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 8px 25px rgba(0,0,0,0.15);
-    border: 5px solid var(--primary-pink); 
+    border: 6px solid var(--primary-yellow); 
 }
 
 #video {
@@ -132,13 +138,15 @@ h1 {
     opacity: 0;
 }
 
-@keyframes pulse {
-    0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
-    50% { transform: translate(-50%, -50%) scale(1.2); opacity: 1; }
-    100% { transform: translate(-50%, -50%) scale(1); opacity: 0; }
+/* Smooth, stationary pop animation (Accessible and non-dizzying) */
+@keyframes softPop {
+    0% { transform: translate(-50%, -50%) scale(0.8); opacity: 0; }
+    20% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+    80% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    100% { transform: translate(-50%, -50%) scale(0.9); opacity: 0; }
 }
 
-.pulse-anim { animation: pulse 1s ease-in-out; }
+.soft-pop-anim { animation: softPop 1s ease-in-out forwards; }
 
 #pose-prompt {
     position: absolute;
@@ -146,7 +154,7 @@ h1 {
     left: 50%;
     transform: translateX(-50%);
     color: white;
-    font-size: 1.2rem;
+    font-size: 1.3rem;
     font-weight: 700;
     text-shadow: 0px 2px 10px rgba(0,0,0,0.8);
     z-index: 5;
@@ -159,14 +167,14 @@ h1 {
 #flash {
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
-    background: white;
+    background: #ffdfba; /* Warm spring flash instead of harsh white */
     opacity: 0;
     pointer-events: none;
     z-index: 10;
 }
 
-.flash-active { opacity: 1 !important; transition: none !important; }
-.flash-fade { opacity: 0 !important; transition: opacity 0.5s ease-out !important; }
+.flash-active { opacity: 0.8 !important; transition: none !important; }
+.flash-fade { opacity: 0 !important; transition: opacity 0.6s ease-out !important; }
 
 #snap-temp {
     position: absolute;
@@ -185,10 +193,10 @@ h1 {
 
 .snap-anim { animation: snapSlide 0.8s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
 
-/* --- Printing Overlay & Progress Bar --- */
+/* --- Printing Overlay & Bunny Progress Bar --- */
 #printing-overlay {
     position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(253, 245, 252, 0.95);
+    background: rgba(244, 252, 249, 0.95);
     z-index: 20; display: flex; align-items: center; justify-content: center;
     border-radius: 12px;
 }
@@ -202,36 +210,47 @@ h1 {
 }
 
 #printing-icon { 
-    font-size: 3rem; 
-    margin-bottom: 15px; 
+    font-size: 3.5rem; 
+    margin-bottom: 10px; 
     animation: bounce 1s infinite alternate; 
 }
 
 #printing-text { 
     font-size: 1.3rem; 
     font-weight: 700; 
-    color: var(--dark-purple); 
+    color: var(--dark-green); 
     margin: 0; 
 }
 
 .progress-bar { 
     width: 80%; 
-    max-width: 300px; /* Constrains the width so it looks balanced with text */
-    height: 12px; 
-    background: #e0d4eb; 
-    border-radius: 6px; 
-    overflow: hidden; 
-    margin-top: 15px; 
+    max-width: 300px; 
+    height: 14px; 
+    background: #e8f5ec; 
+    border-radius: 10px; 
+    overflow: visible; /* Allows the bunny to sit on top */
+    margin-top: 20px; 
 }
 
 .progress-fill { 
     width: 0%; 
     height: 100%; 
-    background: var(--dark-pink); 
+    background: var(--primary-green); 
+    border-radius: 10px;
     transition: width 2s linear; 
+    position: relative;
 }
 
-@keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+/* The Running Bunny Emoji */
+#bunny-runner {
+    position: absolute;
+    right: -15px; 
+    top: -12px;
+    font-size: 1.5rem;
+    transform: scaleX(-1); /* Flips the bunny so it hops to the right */
+}
+
+@keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-12px); } }
 
 /* --- Preview Section (Right Side) --- */
 .preview-section {
@@ -248,7 +267,7 @@ h1 {
     max-height: 100%; 
     width: auto;
     border-radius: 8px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
     background-color: #ffffff;
     display: block;
     object-fit: contain;
@@ -267,8 +286,8 @@ h1 {
     flex-direction: row;
     justify-content: center;
     align-items: center;
-    gap: 8px; 
-    margin-top: 10px;
+    gap: 12px; 
+    margin-top: 5px;
     opacity: 1; 
     flex-wrap: nowrap; 
 }
@@ -277,8 +296,8 @@ h1 {
     display: flex;
     gap: 4px; 
     background: rgba(0,0,0,0.05);
-    padding: 4px; 
-    border-radius: 50px;
+    padding: 6px; 
+    border-radius: 30px;
     margin-right: 5px; 
     flex-wrap: nowrap;
 }
@@ -288,43 +307,46 @@ h1 {
     color: var(--text-dark);
     box-shadow: none;
     min-width: auto;
-    padding: 5px 12px; 
-    font-size: 0.8rem;
+    padding: 6px 14px; 
+    font-size: 0.85rem;
     font-family: inherit;
     border: none;
-    border-radius: 50px;
-    cursor: pointer;
+    border-radius: 20px;
+    cursor: inherit;
 }
 
 .filter-btn.active {
     background: white;
-    color: var(--dark-purple);
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    color: var(--dark-green);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+    font-weight: bold;
 }
 
-button {
-    background-color: var(--primary-purple);
-    color: white;
+/* EGG SHAPED BUTTONS */
+.egg-btn {
+    background-color: var(--primary-green);
+    color: var(--text-dark);
     border: none;
-    padding: 6px 14px; 
-    font-size: 0.8rem; 
-    border-radius: 50px; 
-    cursor: pointer;
-    font-weight: 600;
+    padding: 10px 20px; 
+    font-size: 0.85rem; 
+    /* Magic CSS for an Egg Shape */
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; 
+    cursor: inherit;
+    font-weight: bold;
     font-family: inherit;
     transition: all 0.2s ease;
-    box-shadow: 0 2px 8px rgba(176, 138, 221, 0.4);
+    box-shadow: 0 4px 10px rgba(168, 230, 207, 0.5);
     white-space: nowrap; 
 }
 
-button:hover { background-color: var(--dark-purple); transform: translateY(-1px); }
-button:active { transform: translateY(1px); }
-button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.egg-btn:hover { background-color: var(--dark-green); transform: translateY(-2px); color: white; }
+.egg-btn:active { transform: translateY(1px); }
+.egg-btn:disabled { opacity: 0.5; transform: none; box-shadow: none; }
 
-#download-btn { background-color: var(--primary-pink); box-shadow: 0 2px 8px rgba(242, 158, 189, 0.4); }
+#download-btn { background-color: var(--primary-pink); box-shadow: 0 4px 10px rgba(255, 179, 186, 0.5); }
 #download-btn:hover { background-color: var(--dark-pink); }
-#fullscreen-btn { background-color: var(--text-dark); box-shadow: 0 2px 8px rgba(74, 74, 74, 0.4); }
-#fullscreen-btn:hover { background-color: #333; }
+#fullscreen-btn { background-color: var(--primary-blue); box-shadow: 0 4px 10px rgba(186, 225, 255, 0.5); }
+#fullscreen-btn:hover { background-color: #8cc3ee; }
 
 /* --- Modal (Image Preview) Styles --- */
 .modal {
@@ -335,7 +357,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
     top: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0,0,0,0.85); 
+    background-color: rgba(244, 252, 249, 0.85); 
     backdrop-filter: blur(5px);
     justify-content: center;
     align-items: center;
@@ -345,7 +367,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
     max-height: 95vh;
     max-width: 95vw;
     border-radius: 8px;
-    box-shadow: 0 4px 25px rgba(0,0,0,0.5);
+    box-shadow: 0 10px 40px rgba(0,0,0,0.2);
     animation: zoomIn 0.3s ease;
 }
 
@@ -358,7 +380,7 @@ button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
     position: absolute;
     top: 20px;
     right: 30px;
-    color: white;
+    color: var(--text-dark);
     font-size: 40px;
     font-weight: bold;
     cursor: pointer;
@@ -366,5 +388,5 @@ button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 }
 
 .close-modal:hover {
-    color: var(--primary-pink);
+    color: var(--dark-pink);
 }

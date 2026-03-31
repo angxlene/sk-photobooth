@@ -20,27 +20,27 @@ const modal = document.getElementById("preview-modal");
 const modalImg = document.getElementById("modal-image");
 const closeModal = document.querySelector(".close-modal");
 
-// Centered layout for a 1080x1920 canvas
 const photoWidth = 900;  
 const photoHeight = 453; 
 const photoX = 90;       
 const positions = [300, 783, 1266];
 
-// Fun, empowering prompts for each pose
+// Updated Easter Prompts
 const poseMessages = [
-    "Pose 1: Show your smile! ✨",
-    "Pose 2: Fierce & Confident! 👑",
-    "Pose 3: beYOUtiful! 💖"
+    "Pose 1: Ready for the hunt! 🧺",
+    "Pose 2: Show your best smile! 🌷",
+    "Pose 3: Happy Easter! 🐰"
 ];
 
-// File System Handle for Auto-Saving & Counter
-let saveDirectoryHandle = null;
-let photoCounter = 1; // Starts at 001
+// Evolving Egg Countdown
+const countdownStages = ["1 🐥", "2 🐣", "3 🥚"]; 
 
-// Helper to generate the clean filename
+let saveDirectoryHandle = null;
+let photoCounter = 1; 
+
 function getFilename() {
-    const formattedNumber = String(photoCounter).padStart(3, '0'); // Turns 1 into "001"
-    return `beYOUtiful-Photostrip-${formattedNumber}.png`;
+    const formattedNumber = String(photoCounter).padStart(3, '0');
+    return `Easter-Photostrip-${formattedNumber}.png`;
 }
 
 // Filters Setup
@@ -70,38 +70,36 @@ function sleep(ms) {
     return new Promise(resolve => setTimeout(resolve, ms));
 }
 
-// Set Auto-Save Folder Logic
 setFolderBtn.addEventListener('click', async () => {
     try {
         saveDirectoryHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
-        setFolderBtn.innerText = "📁 Folder Set!";
+        setFolderBtn.innerText = "🥚 Folder Set!";
         setFolderBtn.classList.add('success-state');
     } catch (err) {
         console.error("User cancelled or failed to set directory.", err);
     }
 });
 
-// Arcade Pulsing Countdown
+// Gentle, stationary fade countdown (No dizziness!)
 async function runCountdown() {
     for (let i = 3; i > 0; i--) {
-        countdownDisplay.innerText = i;
+        countdownDisplay.innerText = countdownStages[i-1];
         
-        countdownDisplay.classList.remove('pulse-anim');
+        countdownDisplay.classList.remove('soft-pop-anim');
         void countdownDisplay.offsetWidth; 
-        countdownDisplay.classList.add('pulse-anim');
+        countdownDisplay.classList.add('soft-pop-anim');
         
         await sleep(1000);
     }
+    
     countdownDisplay.innerText = "";
 }
 
-// Main Photobooth Sequence
 startBtn.addEventListener('click', async () => {
     startBtn.disabled = true;
     downloadBtn.style.display = 'none';
     posePrompt.style.opacity = 1;
 
-    // Clear and draw background
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(frameImage, 0, 0, canvas.width, canvas.height);
@@ -113,7 +111,6 @@ startBtn.addEventListener('click', async () => {
         
         const yPos = positions[i];
         
-        // 1. Draw to Main Canvas (Applying Filter)
         ctx.save();
         ctx.translate(photoX + photoWidth, yPos);
         ctx.scale(-1, 1); 
@@ -121,10 +118,8 @@ startBtn.addEventListener('click', async () => {
         ctx.drawImage(video, 0, 0, photoWidth, photoHeight);
         ctx.restore();
         
-        // Redraw frame over the photo edges
         ctx.drawImage(frameImage, 0, 0, canvas.width, canvas.height);
 
-        // 2. Setup Snap & Slide Temp Image
         const tempCanvas = document.createElement('canvas');
         tempCanvas.width = photoWidth; 
         tempCanvas.height = photoHeight;
@@ -137,7 +132,6 @@ startBtn.addEventListener('click', async () => {
         snapTemp.src = tempCanvas.toDataURL();
         snapTemp.style.display = 'block';
         
-        // Trigger Flash
         flash.classList.remove('flash-fade');
         flash.classList.add('flash-active');
         setTimeout(() => {
@@ -145,7 +139,6 @@ startBtn.addEventListener('click', async () => {
             flash.classList.add('flash-fade');
         }, 50);
 
-        // Trigger Snap Animation Reflow
         snapTemp.classList.remove('snap-anim');
         void snapTemp.offsetWidth;
         snapTemp.classList.add('snap-anim');
@@ -156,36 +149,34 @@ startBtn.addEventListener('click', async () => {
 
     posePrompt.innerText = "All done! Looking great! 📸";
     
-    // Using the local confetti function
+    // Spring Pastel Confetti
     if (typeof confetti === "function") {
         confetti({
-            particleCount: 100,
-            spread: 70,
+            particleCount: 120,
+            spread: 80,
             origin: { y: 0.6 },
-            colors: ['#b08add', '#f29ebd', '#ffffff']
+            shapes: ['circle', 'square'],
+            colors: ['#a8e6cf', '#ffdfba', '#bae1ff', '#ffb3ba', '#ffffba'] 
         });
     }
 
     setTimeout(() => { posePrompt.style.opacity = 0; }, 3000);
 
-    // Trigger auto-save immediately
     await autoSaveRoutine();
 
     startBtn.innerText = "Retake Photos";
     startBtn.disabled = false;
     
-    // ONLY show manual save if auto-save is NOT set up
     if (!saveDirectoryHandle) {
         downloadBtn.style.display = 'block'; 
     }
 });
 
-// Auto-Save / Printing Simulation Routine
 async function autoSaveRoutine() {
     startBtn.disabled = true;
     
     printingOverlay.style.display = 'flex';
-    printingText.innerText = "Processing your beYOUtiful moments...";
+    printingText.innerText = "Filling your Easter basket...";
     progressFill.style.transition = 'none';
     progressFill.style.width = '0%';
     
@@ -199,7 +190,6 @@ async function autoSaveRoutine() {
     const filename = getFilename();
 
     if (saveDirectoryHandle) {
-        // AUTOSAVE: Save silently to the chosen folder
         try {
             const fileHandle = await saveDirectoryHandle.getFileHandle(filename, { create: true });
             const writable = await fileHandle.createWritable();
@@ -207,7 +197,6 @@ async function autoSaveRoutine() {
             await writable.write(blob);
             await writable.close();
             
-            // CLEAN SUCCESS MESSAGE (No filename shown)
             printingText.innerText = `Saved successfully! 🎉`;
             photoCounter++; 
         } catch (e) {
@@ -217,7 +206,6 @@ async function autoSaveRoutine() {
             photoCounter++;
         }
     } else {
-        // FALLBACK: Just simulated print time, waiting for operator to click Manual Save
         printingText.innerText = "Ready to save! 📸";
     }
 
@@ -225,7 +213,6 @@ async function autoSaveRoutine() {
     printingOverlay.style.display = 'none';
 }
 
-// Standard Browser Download (Fallback/Manual method)
 function triggerStandardDownload(filename) {
     const imageURL = canvas.toDataURL('image/png');
     const link = document.createElement('a');
@@ -234,11 +221,10 @@ function triggerStandardDownload(filename) {
     link.click();
 }
 
-// Manual Save Button Listener 
 downloadBtn.addEventListener('click', () => {
     triggerStandardDownload(getFilename());
-    photoCounter++; // Increment after manual save too
-    downloadBtn.style.display = 'none'; // Hide button after clicking to prevent duplicates
+    photoCounter++; 
+    downloadBtn.style.display = 'none'; 
 });
 
 function drawInitialFrame() {
@@ -256,7 +242,6 @@ if (frameImage.complete) {
 startCamera();
 
 // --- Event-Ready Operator Controls ---
-
 const fullscreenBtn = document.getElementById('fullscreen-btn');
 
 document.addEventListener('keydown', (event) => {
@@ -264,11 +249,9 @@ document.addEventListener('keydown', (event) => {
         event.preventDefault(); 
         if (!startBtn.disabled) startBtn.click();
     }
-    
     if (event.code === 'KeyS') {
         if (downloadBtn.style.display !== 'none' && !downloadBtn.disabled) downloadBtn.click();
     }
-
     if (event.code === 'KeyF') {
         fullscreenBtn.click();
     }
@@ -289,9 +272,7 @@ document.body.addEventListener('dblclick', () => {
 });
 
 // --- Modal Preview Logic ---
-
 canvas.addEventListener("click", () => {
-    // Only allow clicking if photo session is completely done
     if (!startBtn.disabled && startBtn.innerText === "Retake Photos") {
         modal.style.display = "flex";
         modalImg.src = canvas.toDataURL('image/png');
