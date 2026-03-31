@@ -10,6 +10,10 @@ const posePrompt = document.getElementById('pose-prompt');
 const flash = document.getElementById('flash');
 const snapTemp = document.getElementById('snap-temp');
 
+// Idle Elements
+const videoWrapper = document.getElementById('video-wrapper');
+const idleContainer = document.getElementById('idle-container');
+
 // Printing Elements
 const printingOverlay = document.getElementById('printing-overlay');
 const printingText = document.getElementById('printing-text');
@@ -20,10 +24,12 @@ const modal = document.getElementById("preview-modal");
 const modalImg = document.getElementById("modal-image");
 const closeModal = document.querySelector(".close-modal");
 
-const photoWidth = 900;  
-const photoHeight = 453; 
-const photoX = 90;       
-const positions = [300, 783, 1266];
+// Added a 10px bleed on all sides to guarantee no white lines.
+// The frame will perfectly cover these slightly larger edges.
+const photoWidth = 920;  
+const photoHeight = 473; 
+const photoX = 80;       
+const positions = [290, 773, 1256];
 
 // Updated Easter Prompts
 const poseMessages = [
@@ -41,6 +47,30 @@ let photoCounter = 1;
 function getFilename() {
     const formattedNumber = String(photoCounter).padStart(3, '0');
     return `Easter-Photostrip-${formattedNumber}.png`;
+}
+
+// --- NEW HELPER FUNCTION ---
+// This ensures the canvas crops the video exactly like CSS 'object-fit: cover'
+// So what they see on screen is EXACTLY what gets printed!
+function drawVideoCover(context, videoElement, x, y, w, h) {
+    const videoRatio = videoElement.videoWidth / videoElement.videoHeight;
+    const targetRatio = w / h;
+    let sWidth = videoElement.videoWidth;
+    let sHeight = videoElement.videoHeight;
+    let sx = 0;
+    let sy = 0;
+
+    if (videoRatio > targetRatio) {
+        // Video is wider than target. Crop left/right.
+        sWidth = sHeight * targetRatio;
+        sx = (videoElement.videoWidth - sWidth) / 2;
+    } else {
+        // Video is taller than target. Crop top/bottom.
+        sHeight = sWidth / targetRatio;
+        sy = (videoElement.videoHeight - sHeight) / 2;
+    }
+
+    context.drawImage(videoElement, sx, sy, sWidth, sHeight, x, y, w, h);
 }
 
 // Filters Setup
@@ -80,7 +110,7 @@ setFolderBtn.addEventListener('click', async () => {
     }
 });
 
-// Gentle, stationary fade countdown (No dizziness!)
+// Gentle, stationary fade countdown
 async function runCountdown() {
     for (let i = 3; i > 0; i--) {
         countdownDisplay.innerText = countdownStages[i-1];
@@ -96,9 +126,13 @@ async function runCountdown() {
 }
 
 startBtn.addEventListener('click', async () => {
+    // 1. Disable Start & Hide Idle Animations
     startBtn.disabled = true;
     downloadBtn.style.display = 'none';
     posePrompt.style.opacity = 1;
+    
+    videoWrapper.classList.remove('idle-border');
+    idleContainer.style.opacity = '0';
 
     ctx.fillStyle = "#ffffff";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
@@ -115,7 +149,8 @@ startBtn.addEventListener('click', async () => {
         ctx.translate(photoX + photoWidth, yPos);
         ctx.scale(-1, 1); 
         if (currentFilter !== 'none') ctx.filter = currentFilter;
-        ctx.drawImage(video, 0, 0, photoWidth, photoHeight);
+        // USE THE NEW COVER HELPER HERE
+        drawVideoCover(ctx, video, 0, 0, photoWidth, photoHeight); 
         ctx.restore();
         
         ctx.drawImage(frameImage, 0, 0, canvas.width, canvas.height);
@@ -127,7 +162,8 @@ startBtn.addEventListener('click', async () => {
         tCtx.translate(photoWidth, 0); 
         tCtx.scale(-1, 1);
         if (currentFilter !== 'none') tCtx.filter = currentFilter;
-        tCtx.drawImage(video, 0, 0, photoWidth, photoHeight);
+        // USE THE NEW COVER HELPER HERE TOO
+        drawVideoCover(tCtx, video, 0, 0, photoWidth, photoHeight); 
         
         snapTemp.src = tempCanvas.toDataURL();
         snapTemp.style.display = 'block';
@@ -164,8 +200,12 @@ startBtn.addEventListener('click', async () => {
 
     await autoSaveRoutine();
 
+    // 2. Restore the Idle Animations for the next group
     startBtn.innerText = "Retake Photos";
     startBtn.disabled = false;
+    
+    videoWrapper.classList.add('idle-border');
+    idleContainer.style.opacity = '1';
     
     if (!saveDirectoryHandle) {
         downloadBtn.style.display = 'block'; 
