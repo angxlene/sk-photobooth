@@ -31,27 +31,24 @@ const photoHeight = 473;
 const photoX = 80;       
 const positions = [290, 773, 1256];
 
-// Updated Easter Prompts
+// Halloween Trick or Treat Prompts
 const poseMessages = [
-    "Pose 1: Ready for the hunt! 🧺",
-    "Pose 2: Show your best smile! 🌷",
-    "Pose 3: Happy Easter! 🐰"
+    "Pose 1: Show your spooky face! 👻",
+    "Pose 2: Trick or Treat! 🎃",
+    "Pose 3: Happy Halloween! 🦇"
 ];
 
-// Evolving Egg Countdown
-const countdownStages = ["1 🐥", "2 🐣", "3 🥚"]; 
+const countdownStages = ["1 🍬", "2 🎃", "3 👻"]; 
 
 let saveDirectoryHandle = null;
 let photoCounter = 1; 
 
 function getFilename() {
     const formattedNumber = String(photoCounter).padStart(3, '0');
-    return `Easter-Photostrip-${formattedNumber}.png`;
+    return `SK-Halloween-Photostrip-${formattedNumber}.png`;
 }
 
-// --- NEW HELPER FUNCTION ---
-// This ensures the canvas crops the video exactly like CSS 'object-fit: cover'
-// So what they see on screen is EXACTLY what gets printed!
+// Helper function to ensure canvas crops the video exactly like CSS 'object-fit: cover'
 function drawVideoCover(context, videoElement, x, y, w, h) {
     const videoRatio = videoElement.videoWidth / videoElement.videoHeight;
     const targetRatio = w / h;
@@ -61,11 +58,9 @@ function drawVideoCover(context, videoElement, x, y, w, h) {
     let sy = 0;
 
     if (videoRatio > targetRatio) {
-        // Video is wider than target. Crop left/right.
         sWidth = sHeight * targetRatio;
         sx = (videoElement.videoWidth - sWidth) / 2;
     } else {
-        // Video is taller than target. Crop top/bottom.
         sHeight = sWidth / targetRatio;
         sy = (videoElement.videoHeight - sHeight) / 2;
     }
@@ -103,14 +98,14 @@ function sleep(ms) {
 setFolderBtn.addEventListener('click', async () => {
     try {
         saveDirectoryHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
-        setFolderBtn.innerText = "🥚 Folder Set!";
+        setFolderBtn.innerText = "🎃 Folder Set!";
         setFolderBtn.classList.add('success-state');
     } catch (err) {
         console.error("User cancelled or failed to set directory.", err);
     }
 });
 
-// Gentle, stationary fade countdown
+// Gentle countdown
 async function runCountdown() {
     for (let i = 3; i > 0; i--) {
         countdownDisplay.innerText = countdownStages[i-1];
@@ -126,7 +121,6 @@ async function runCountdown() {
 }
 
 startBtn.addEventListener('click', async () => {
-    // 1. Disable Start & Hide Idle Animations
     startBtn.disabled = true;
     downloadBtn.style.display = 'none';
     posePrompt.style.opacity = 1;
@@ -149,7 +143,6 @@ startBtn.addEventListener('click', async () => {
         ctx.translate(photoX + photoWidth, yPos);
         ctx.scale(-1, 1); 
         if (currentFilter !== 'none') ctx.filter = currentFilter;
-        // USE THE NEW COVER HELPER HERE
         drawVideoCover(ctx, video, 0, 0, photoWidth, photoHeight); 
         ctx.restore();
         
@@ -162,7 +155,6 @@ startBtn.addEventListener('click', async () => {
         tCtx.translate(photoWidth, 0); 
         tCtx.scale(-1, 1);
         if (currentFilter !== 'none') tCtx.filter = currentFilter;
-        // USE THE NEW COVER HELPER HERE TOO
         drawVideoCover(tCtx, video, 0, 0, photoWidth, photoHeight); 
         
         snapTemp.src = tempCanvas.toDataURL();
@@ -183,16 +175,15 @@ startBtn.addEventListener('click', async () => {
         snapTemp.style.display = 'none'; 
     }
 
-    posePrompt.innerText = "All done! Looking great! 📸";
+    posePrompt.innerText = "All done! Spooktacular! 📸";
     
-    // Spring Pastel Confetti
     if (typeof confetti === "function") {
         confetti({
             particleCount: 120,
             spread: 80,
             origin: { y: 0.6 },
             shapes: ['circle', 'square'],
-            colors: ['#a8e6cf', '#ffdfba', '#bae1ff', '#ffb3ba', '#ffffba'] 
+            colors: ['#ff7518', '#a855f7', '#39ff14', '#ffffff', '#ffeb3b'] 
         });
     }
 
@@ -200,7 +191,6 @@ startBtn.addEventListener('click', async () => {
 
     await autoSaveRoutine();
 
-    // 2. Restore the Idle Animations for the next group
     startBtn.innerText = "Retake Photos";
     startBtn.disabled = false;
     
@@ -216,7 +206,7 @@ async function autoSaveRoutine() {
     startBtn.disabled = true;
     
     printingOverlay.style.display = 'flex';
-    printingText.innerText = "Filling your Easter basket...";
+    printingText.innerText = "Filling your treat bucket...";
     progressFill.style.transition = 'none';
     progressFill.style.width = '0%';
     
@@ -237,12 +227,12 @@ async function autoSaveRoutine() {
             await writable.write(blob);
             await writable.close();
             
-            printingText.innerText = `Saved successfully! 🎉`;
+            printingText.innerText = `Saved successfully! 🎃`;
             photoCounter++; 
         } catch (e) {
             console.error("Autosave failed, falling back to standard download.", e);
             triggerStandardDownload(filename);
-            printingText.innerText = "Saved successfully! 🎉";
+            printingText.innerText = "Saved successfully! 🎃";
             photoCounter++;
         }
     } else {
@@ -281,7 +271,6 @@ if (frameImage.complete) {
 
 startCamera();
 
-// --- Event-Ready Operator Controls ---
 const fullscreenBtn = document.getElementById('fullscreen-btn');
 
 document.addEventListener('keydown', (event) => {
@@ -311,7 +300,6 @@ document.body.addEventListener('dblclick', () => {
     fullscreenBtn.click();
 });
 
-// --- Modal Preview Logic ---
 canvas.addEventListener("click", () => {
     if (!startBtn.disabled && startBtn.innerText === "Retake Photos") {
         modal.style.display = "flex";
