@@ -31,21 +31,21 @@ const photoHeight = 473;
 const photoX = 80;       
 const positions = [290, 773, 1256];
 
-// Halloween Trick or Treat Prompts
+// Universal Christmas Prompts
 const poseMessages = [
-    "Pose 1: Show your spooky face! 👻",
-    "Pose 2: Trick or Treat! 🎃",
-    "Pose 3: Happy Halloween! 🦇"
+    "Pose 1: Big holiday smile! 🎄",
+    "Pose 2: Give your best cheer! ✨",
+    "Pose 3: Merry Christmas! 🎅"
 ];
 
-const countdownStages = ["1 🍬", "2 🎃", "3 👻"]; 
+const countdownStages = ["1 🎁", "2 🎄", "3 ❄️"]; 
 
 let saveDirectoryHandle = null;
 let photoCounter = 1; 
 
 function getFilename() {
     const formattedNumber = String(photoCounter).padStart(3, '0');
-    return `SK-Halloween-Photostrip-${formattedNumber}.png`;
+    return `Polarikidz-Photostrip-${formattedNumber}.png`;
 }
 
 // Helper function to ensure canvas crops the video exactly like CSS 'object-fit: cover'
@@ -98,7 +98,7 @@ function sleep(ms) {
 setFolderBtn.addEventListener('click', async () => {
     try {
         saveDirectoryHandle = await window.showDirectoryPicker({ mode: 'readwrite' });
-        setFolderBtn.innerText = "🎃 Folder Set!";
+        setFolderBtn.innerText = "🎄 Folder Set!";
         setFolderBtn.classList.add('success-state');
     } catch (err) {
         console.error("User cancelled or failed to set directory.", err);
@@ -175,7 +175,7 @@ startBtn.addEventListener('click', async () => {
         snapTemp.style.display = 'none'; 
     }
 
-    posePrompt.innerText = "All done! Spooktacular! 📸";
+    posePrompt.innerText = "All done! Happy Holidays! 📸✨";
     
     if (typeof confetti === "function") {
         confetti({
@@ -183,7 +183,7 @@ startBtn.addEventListener('click', async () => {
             spread: 80,
             origin: { y: 0.6 },
             shapes: ['circle', 'square'],
-            colors: ['#ff7518', '#a855f7', '#39ff14', '#ffffff', '#ffeb3b'] 
+            colors: ['#d42426', '#165b33', '#f8b229', '#ffffff', '#ea4630'] 
         });
     }
 
@@ -206,7 +206,7 @@ async function autoSaveRoutine() {
     startBtn.disabled = true;
     
     printingOverlay.style.display = 'flex';
-    printingText.innerText = "Filling your treat bucket...";
+    printingText.innerText = "Wrapping your holiday memories...";
     progressFill.style.transition = 'none';
     progressFill.style.width = '0%';
     
@@ -227,12 +227,12 @@ async function autoSaveRoutine() {
             await writable.write(blob);
             await writable.close();
             
-            printingText.innerText = `Saved successfully! 🎃`;
+            printingText.innerText = `Saved successfully! 🎄`;
             photoCounter++; 
         } catch (e) {
             console.error("Autosave failed, falling back to standard download.", e);
             triggerStandardDownload(filename);
-            printingText.innerText = "Saved successfully! 🎃";
+            printingText.innerText = "Saved successfully! 🎄";
             photoCounter++;
         }
     } else {

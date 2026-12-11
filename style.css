@@ -1,25 +1,25 @@
 :root {
-    /* Spooky Halloween Palette */
-    --primary-purple: #4a2c59; 
-    --dark-purple: #2c1638;
-    --primary-orange: #ff7518;  
-    --primary-neon: #39ff14;
-    --primary-dark: #1e1124;
-    --text-dark: #f0e6f6;
-    --bg-dark: #120818;
+    /* Universal Christmas Palette */
+    --primary-red: #d42426; 
+    --dark-red: #8b1315;
+    --primary-green: #165b33;  
+    --dark-green: #0a2e1a;
+    --primary-gold: #f8b229;
+    --text-light: #fdfbf7;
+    --bg-dark: #071d11;
 }
 
 body {
     margin: 0;
     font-family: 'Varela Round', 'Segoe UI', system-ui, sans-serif;
-    background: linear-gradient(135deg, #1b0f24 0%, #0d0512 100%);
+    background: radial-gradient(circle at top right, #1b4d32 0%, #092214 60%, #1a0708 100%);
     height: 100vh;
     width: 100vw;
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    color: var(--text-dark);
-    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" style="font-size:24px"><text y="24">🍬</text></svg>'), auto;
+    color: var(--text-light);
+    cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" style="font-size:24px"><text y="24">❄️</text></svg>'), auto;
 }
 
 .app-container {
@@ -42,18 +42,19 @@ body {
 
 #set-folder-btn {
     background-color: rgba(255, 255, 255, 0.1);
-    color: #ffb347;
+    color: var(--primary-gold);
     box-shadow: none;
-    border: 1px solid rgba(255, 117, 24, 0.3);
+    border: 1px solid rgba(248, 178, 41, 0.35);
     font-size: 0.8rem;
     padding: 6px 12px;
     border-radius: 20px;
+    cursor: pointer;
 }
 
-#set-folder-btn:hover { background-color: rgba(255, 117, 24, 0.2); transform: none; }
+#set-folder-btn:hover { background-color: rgba(248, 178, 41, 0.2); }
 
 #set-folder-btn.success-state {
-    background-color: #2e7d32;
+    background-color: var(--primary-green);
     color: #fff;
     border-color: #a5d6a7;
 }
@@ -65,15 +66,15 @@ header {
 }
 
 h1 {
-    color: var(--primary-orange);
+    color: var(--primary-gold);
     margin: 0;
     font-size: 2rem;
     letter-spacing: -0.5px;
-    text-shadow: 0 2px 8px rgba(255, 117, 24, 0.4);
+    text-shadow: 0 2px 10px rgba(212, 36, 38, 0.7);
 }
 
 .subtitle {
-    color: #c084fc;
+    color: #f3e5ab;
     margin: 2px 0 0 0;
     font-size: 1rem;
     font-weight: 600;
@@ -112,21 +113,21 @@ h1 {
     background: #000;
     border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.4);
-    border: 6px solid var(--primary-orange); 
+    box-shadow: 0 8px 25px rgba(0,0,0,0.45);
+    border: 6px solid var(--primary-gold); 
     transition: all 0.5s ease;
 }
 
-/* --- Idle Screen Animations (Spooky Glow) --- */
+/* --- Idle Screen Animations (Festive Glow) --- */
 .idle-border {
     animation: breatheBorder 6s infinite alternate ease-in-out;
 }
 
 @keyframes breatheBorder {
-    0% { border-color: var(--primary-orange); box-shadow: 0 0 20px rgba(255, 117, 24, 0.4); }
-    33% { border-color: #a855f7; box-shadow: 0 0 20px rgba(168, 85, 247, 0.4); }
-    66% { border-color: #39ff14; box-shadow: 0 0 20px rgba(57, 255, 20, 0.3); }
-    100% { border-color: #ec4899; box-shadow: 0 0 20px rgba(236, 72, 153, 0.4); }
+    0% { border-color: var(--primary-red); box-shadow: 0 0 22px rgba(212, 36, 38, 0.5); }
+    33% { border-color: var(--primary-gold); box-shadow: 0 0 22px rgba(248, 178, 41, 0.5); }
+    66% { border-color: #2e8b57; box-shadow: 0 0 22px rgba(46, 139, 87, 0.5); }
+    100% { border-color: #ffffff; box-shadow: 0 0 22px rgba(255, 255, 255, 0.45); }
 }
 
 #idle-container {
@@ -154,32 +155,32 @@ h1 {
     transform: translateX(-50%);
     font-size: 3.5rem;
     z-index: 2;
-    opacity: 0.9;
+    opacity: 0.95;
 }
 
-[class^="falling-egg-"] {
+[class^="falling-item-"] {
     position: absolute;
     top: -50px;
     left: 50%;
     transform: translateX(-50%);
     font-size: 1.8rem;
     z-index: 1;
-    animation: eggDrop 9s infinite cubic-bezier(0.55, 0.085, 0.68, 0.53); 
+    animation: itemDrop 9s infinite cubic-bezier(0.55, 0.085, 0.68, 0.53); 
     opacity: 0;
 }
 
-@keyframes eggDrop {
+@keyframes itemDrop {
     0% { top: -50px; opacity: 0; }
-    10% { top: -50px; opacity: 0.9; }
-    70% { top: calc(100% - 65px); opacity: 0.9; } 
+    10% { top: -50px; opacity: 0.95; }
+    70% { top: calc(100% - 65px); opacity: 0.95; } 
     80%, 100% { top: calc(100% - 40px); opacity: 0; } 
 }
 
-.falling-egg-1 { animation-delay: 0s; }
-.falling-egg-2 { animation-delay: 1.5s; margin-left: -15px; }
-.falling-egg-3 { animation-delay: 3s; margin-left: 15px; }
-.falling-egg-4 { animation-delay: 4.5s; margin-left: -7px; }
-.falling-egg-5 { animation-delay: 6s; margin-left: 7px; }
+.falling-item-1 { animation-delay: 0s; }
+.falling-item-2 { animation-delay: 1.5s; margin-left: -15px; }
+.falling-item-3 { animation-delay: 3s; margin-left: 15px; }
+.falling-item-4 { animation-delay: 4.5s; margin-left: -7px; }
+.falling-item-5 { animation-delay: 6s; margin-left: 7px; }
 
 #video {
     width: 100%;
@@ -197,7 +198,7 @@ h1 {
     font-size: 7rem;
     color: white;
     font-weight: 700;
-    text-shadow: 0px 4px 15px rgba(255, 117, 24, 0.8);
+    text-shadow: 0px 4px 15px rgba(212, 36, 38, 0.9);
     z-index: 2;
     opacity: 0;
 }
@@ -230,13 +231,13 @@ h1 {
 #flash {
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
-    background: #ff7518; 
+    background: #fffdf5; 
     opacity: 0;
     pointer-events: none;
     z-index: 10;
 }
 
-.flash-active { opacity: 0.8 !important; transition: none !important; }
+.flash-active { opacity: 0.85 !important; transition: none !important; }
 .flash-fade { opacity: 0 !important; transition: opacity 0.6s ease-out !important; }
 
 #snap-temp {
@@ -258,7 +259,7 @@ h1 {
 
 #printing-overlay {
     position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(18, 8, 24, 0.92);
+    background: rgba(10, 46, 26, 0.94);
     z-index: 20; display: flex; align-items: center; justify-content: center;
     border-radius: 12px;
 }
@@ -280,7 +281,7 @@ h1 {
 #printing-text { 
     font-size: 1.3rem; 
     font-weight: 700; 
-    color: var(--primary-orange); 
+    color: var(--primary-gold); 
     margin: 0; 
 }
 
@@ -288,7 +289,7 @@ h1 {
     width: 80%; 
     max-width: 300px; 
     height: 14px; 
-    background: #2c1638; 
+    background: rgba(255, 255, 255, 0.15); 
     border-radius: 10px; 
     overflow: visible; 
     margin-top: 20px; 
@@ -297,17 +298,17 @@ h1 {
 .progress-fill { 
     width: 0%; 
     height: 100%; 
-    background: var(--primary-orange); 
+    background: linear-gradient(90deg, var(--primary-red), var(--primary-gold)); 
     border-radius: 10px;
     transition: width 2s linear; 
     position: relative;
 }
 
-#bunny-runner {
+#sleigh-runner {
     position: absolute;
     right: -15px; 
-    top: -12px;
-    font-size: 1.5rem;
+    top: -14px;
+    font-size: 1.6rem;
     transform: scaleX(-1); 
 }
 
@@ -352,7 +353,7 @@ h1 {
 .filter-controls {
     display: flex;
     gap: 4px; 
-    background: rgba(255,255,255,0.05);
+    background: rgba(255,255,255,0.08);
     padding: 6px; 
     border-radius: 30px;
     margin-right: 5px; 
@@ -360,7 +361,7 @@ h1 {
 
 .filter-btn {
     background: transparent;
-    color: var(--text-dark);
+    color: var(--text-light);
     box-shadow: none;
     min-width: auto;
     padding: 6px 14px; 
@@ -372,35 +373,35 @@ h1 {
 }
 
 .filter-btn.active {
-    background: var(--primary-orange);
-    color: white;
+    background: var(--primary-gold);
+    color: #1a0708;
     box-shadow: 0 2px 5px rgba(0,0,0,0.2);
     font-weight: bold;
 }
 
-.egg-btn {
-    background-color: var(--primary-orange);
+.festive-btn {
+    background-color: var(--primary-red);
     color: white;
-    border: none;
-    padding: 10px 20px; 
+    border: 2px solid rgba(255, 255, 255, 0.25);
+    padding: 10px 22px; 
     font-size: 0.85rem; 
-    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; 
+    border-radius: 30px; 
     cursor: pointer;
     font-weight: bold;
     font-family: inherit;
     transition: all 0.2s ease;
-    box-shadow: 0 4px 10px rgba(255, 117, 24, 0.4);
+    box-shadow: 0 4px 12px rgba(212, 36, 38, 0.45);
     white-space: nowrap; 
 }
 
-.egg-btn:hover { background-color: #e06210; transform: translateY(-2px); }
-.egg-btn:active { transform: translateY(1px); }
-.egg-btn:disabled { opacity: 0.5; transform: none; box-shadow: none; }
+.festive-btn:hover { background-color: #b81d1f; transform: translateY(-2px); }
+.festive-btn:active { transform: translateY(1px); }
+.festive-btn:disabled { opacity: 0.5; transform: none; box-shadow: none; }
 
-#download-btn { background-color: #a855f7; box-shadow: 0 4px 10px rgba(168, 85, 247, 0.4); }
-#download-btn:hover { background-color: #9333ea; }
-#fullscreen-btn { background-color: #3b82f6; box-shadow: 0 4px 10px rgba(59, 130, 246, 0.4); }
-#fullscreen-btn:hover { background-color: #2563eb; }
+#download-btn { background-color: var(--primary-green); box-shadow: 0 4px 12px rgba(22, 91, 51, 0.45); }
+#download-btn:hover { background-color: #114728; }
+#fullscreen-btn { background-color: #b47b12; box-shadow: 0 4px 12px rgba(248, 178, 41, 0.35); }
+#fullscreen-btn:hover { background-color: #96650d; }
 
 .modal {
     display: none; 
@@ -410,7 +411,7 @@ h1 {
     top: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(18, 8, 24, 0.9); 
+    background-color: rgba(7, 29, 17, 0.92); 
     backdrop-filter: blur(5px);
     justify-content: center;
     align-items: center;
@@ -434,5 +435,5 @@ h1 {
 }
 
 .close-modal:hover {
-    color: var(--primary-orange);
+    color: var(--primary-gold);
 }
