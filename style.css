@@ -1,18 +1,18 @@
 :root {
-    /* Universal Christmas Palette */
-    --primary-red: #d42426; 
-    --dark-red: #8b1315;
-    --primary-green: #165b33;  
-    --dark-green: #0a2e1a;
-    --primary-gold: #f8b229;
-    --text-light: #fdfbf7;
-    --bg-dark: #071d11;
+    /* Frosted Winter / Senior Citizen Christmas Strip Palette */
+    --frost-sky: #8ecae6;
+    --ice-blue: #dff2fc;
+    --royal-frost: #2b7bba;
+    --deep-pine-frost: #164268;
+    --silver-shine: #f4faff;
+    --text-light: #ffffff;
+    --text-navy: #143b61;
 }
 
 body {
     margin: 0;
     font-family: 'Varela Round', 'Segoe UI', system-ui, sans-serif;
-    background: radial-gradient(circle at top right, #1b4d32 0%, #092214 60%, #1a0708 100%);
+    background: linear-gradient(160deg, #b8e0f8 0%, #5da9dc 48%, #28679e 100%);
     height: 100vh;
     width: 100vw;
     overflow: hidden;
@@ -41,22 +41,24 @@ body {
 }
 
 #set-folder-btn {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: var(--primary-gold);
+    background-color: rgba(255, 255, 255, 0.25);
+    color: var(--text-navy);
     box-shadow: none;
-    border: 1px solid rgba(248, 178, 41, 0.35);
-    font-size: 0.8rem;
-    padding: 6px 12px;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 6px 14px;
     border-radius: 20px;
     cursor: pointer;
+    backdrop-filter: blur(4px);
 }
 
-#set-folder-btn:hover { background-color: rgba(248, 178, 41, 0.2); }
+#set-folder-btn:hover { background-color: rgba(255, 255, 255, 0.45); }
 
 #set-folder-btn.success-state {
-    background-color: var(--primary-green);
+    background-color: #1f7a8c;
     color: #fff;
-    border-color: #a5d6a7;
+    border-color: #ffffff;
 }
 
 header {
@@ -66,18 +68,23 @@ header {
 }
 
 h1 {
-    color: var(--primary-gold);
+    color: #ffffff;
     margin: 0;
     font-size: 2rem;
-    letter-spacing: -0.5px;
-    text-shadow: 0 2px 10px rgba(212, 36, 38, 0.7);
+    letter-spacing: -0.3px;
+    -webkit-text-stroke: 1.2px var(--royal-frost);
+    text-shadow: 0 3px 10px rgba(20, 59, 97, 0.45);
 }
 
 .subtitle {
-    color: #f3e5ab;
-    margin: 2px 0 0 0;
-    font-size: 1rem;
-    font-weight: 600;
+    color: var(--text-navy);
+    background: rgba(255, 255, 255, 0.72);
+    display: inline-block;
+    padding: 2px 14px;
+    border-radius: 999px;
+    margin: 4px 0 0 0;
+    font-size: 0.95rem;
+    font-weight: 700;
 }
 
 .layout {
@@ -111,23 +118,22 @@ h1 {
     width: 100%; 
     aspect-ratio: 900 / 453; 
     background: #000;
-    border-radius: 12px;
+    border-radius: 14px;
     overflow: hidden;
-    box-shadow: 0 8px 25px rgba(0,0,0,0.45);
-    border: 6px solid var(--primary-gold); 
+    box-shadow: 0 10px 28px rgba(20, 59, 97, 0.35);
+    border: 6px solid #ffffff; 
     transition: all 0.5s ease;
 }
 
-/* --- Idle Screen Animations (Festive Glow) --- */
+/* --- Idle Screen Animations (Frost Ornament Glow) --- */
 .idle-border {
     animation: breatheBorder 6s infinite alternate ease-in-out;
 }
 
 @keyframes breatheBorder {
-    0% { border-color: var(--primary-red); box-shadow: 0 0 22px rgba(212, 36, 38, 0.5); }
-    33% { border-color: var(--primary-gold); box-shadow: 0 0 22px rgba(248, 178, 41, 0.5); }
-    66% { border-color: #2e8b57; box-shadow: 0 0 22px rgba(46, 139, 87, 0.5); }
-    100% { border-color: #ffffff; box-shadow: 0 0 22px rgba(255, 255, 255, 0.45); }
+    0% { border-color: #ffffff; box-shadow: 0 0 22px rgba(255, 255, 255, 0.75); }
+    50% { border-color: #a8dadc; box-shadow: 0 0 24px rgba(43, 123, 186, 0.55); }
+    100% { border-color: #e0f7ff; box-shadow: 0 0 22px rgba(224, 247, 255, 0.8); }
 }
 
 #idle-container {
@@ -198,7 +204,7 @@ h1 {
     font-size: 7rem;
     color: white;
     font-weight: 700;
-    text-shadow: 0px 4px 15px rgba(212, 36, 38, 0.9);
+    text-shadow: 0px 4px 16px rgba(20, 59, 97, 0.85);
     z-index: 2;
     opacity: 0;
 }
@@ -220,7 +226,7 @@ h1 {
     color: white;
     font-size: 1.3rem;
     font-weight: 700;
-    text-shadow: 0px 2px 10px rgba(0,0,0,0.9);
+    text-shadow: 0px 2px 10px rgba(20, 59, 97, 0.9);
     z-index: 5;
     width: 90%;
     text-align: center;
@@ -231,13 +237,13 @@ h1 {
 #flash {
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
-    background: #fffdf5; 
+    background: #f4faff; 
     opacity: 0;
     pointer-events: none;
     z-index: 10;
 }
 
-.flash-active { opacity: 0.85 !important; transition: none !important; }
+.flash-active { opacity: 0.9 !important; transition: none !important; }
 .flash-fade { opacity: 0 !important; transition: opacity 0.6s ease-out !important; }
 
 #snap-temp {
@@ -259,9 +265,9 @@ h1 {
 
 #printing-overlay {
     position: absolute; top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(10, 46, 26, 0.94);
+    background: rgba(22, 66, 104, 0.92);
     z-index: 20; display: flex; align-items: center; justify-content: center;
-    border-radius: 12px;
+    border-radius: 14px;
 }
 
 .printing-content {
@@ -281,7 +287,7 @@ h1 {
 #printing-text { 
     font-size: 1.3rem; 
     font-weight: 700; 
-    color: var(--primary-gold); 
+    color: #ffffff; 
     margin: 0; 
 }
 
@@ -289,7 +295,7 @@ h1 {
     width: 80%; 
     max-width: 300px; 
     height: 14px; 
-    background: rgba(255, 255, 255, 0.15); 
+    background: rgba(255, 255, 255, 0.25); 
     border-radius: 10px; 
     overflow: visible; 
     margin-top: 20px; 
@@ -298,7 +304,7 @@ h1 {
 .progress-fill { 
     width: 0%; 
     height: 100%; 
-    background: linear-gradient(90deg, var(--primary-red), var(--primary-gold)); 
+    background: linear-gradient(90deg, #dff2fc, #ffffff); 
     border-radius: 10px;
     transition: width 2s linear; 
     position: relative;
@@ -328,7 +334,7 @@ h1 {
     max-height: 100%; 
     width: auto;
     border-radius: 8px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    box-shadow: 0 12px 32px rgba(20, 59, 97, 0.45);
     background-color: #ffffff;
     display: block;
     object-fit: contain;
@@ -353,15 +359,16 @@ h1 {
 .filter-controls {
     display: flex;
     gap: 4px; 
-    background: rgba(255,255,255,0.08);
+    background: rgba(255, 255, 255, 0.28);
     padding: 6px; 
     border-radius: 30px;
     margin-right: 5px; 
+    backdrop-filter: blur(4px);
 }
 
 .filter-btn {
     background: transparent;
-    color: var(--text-light);
+    color: var(--text-navy);
     box-shadow: none;
     min-width: auto;
     padding: 6px 14px; 
@@ -370,19 +377,20 @@ h1 {
     border: none;
     border-radius: 20px;
     cursor: pointer;
+    font-weight: 600;
 }
 
 .filter-btn.active {
-    background: var(--primary-gold);
-    color: #1a0708;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
-    font-weight: bold;
+    background: #ffffff;
+    color: var(--royal-frost);
+    box-shadow: 0 2px 6px rgba(20, 59, 97, 0.25);
+    font-weight: 700;
 }
 
-.festive-btn {
-    background-color: var(--primary-red);
+.frost-btn {
+    background-color: var(--royal-frost);
     color: white;
-    border: 2px solid rgba(255, 255, 255, 0.25);
+    border: 2px solid #ffffff;
     padding: 10px 22px; 
     font-size: 0.85rem; 
     border-radius: 30px; 
@@ -390,18 +398,18 @@ h1 {
     font-weight: bold;
     font-family: inherit;
     transition: all 0.2s ease;
-    box-shadow: 0 4px 12px rgba(212, 36, 38, 0.45);
+    box-shadow: 0 4px 12px rgba(20, 59, 97, 0.35);
     white-space: nowrap; 
 }
 
-.festive-btn:hover { background-color: #b81d1f; transform: translateY(-2px); }
-.festive-btn:active { transform: translateY(1px); }
-.festive-btn:disabled { opacity: 0.5; transform: none; box-shadow: none; }
+.frost-btn:hover { background-color: #1f649b; transform: translateY(-2px); }
+.frost-btn:active { transform: translateY(1px); }
+.frost-btn:disabled { opacity: 0.55; transform: none; box-shadow: none; }
 
-#download-btn { background-color: var(--primary-green); box-shadow: 0 4px 12px rgba(22, 91, 51, 0.45); }
-#download-btn:hover { background-color: #114728; }
-#fullscreen-btn { background-color: #b47b12; box-shadow: 0 4px 12px rgba(248, 178, 41, 0.35); }
-#fullscreen-btn:hover { background-color: #96650d; }
+#download-btn { background-color: #1f7a8c; }
+#download-btn:hover { background-color: #17606e; }
+#fullscreen-btn { background-color: #3a86ff; }
+#fullscreen-btn:hover { background-color: #276fd9; }
 
 .modal {
     display: none; 
@@ -411,7 +419,7 @@ h1 {
     top: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(7, 29, 17, 0.92); 
+    background-color: rgba(20, 59, 97, 0.92); 
     backdrop-filter: blur(5px);
     justify-content: center;
     align-items: center;
@@ -435,5 +443,5 @@ h1 {
 }
 
 .close-modal:hover {
-    color: var(--primary-gold);
+    color: var(--frost-sky);
 }
